@@ -32,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
             allStockReports,
             allMarketInsights,
             allStockPicks,
-            allEducations,
+            allEducation,
             allStockPickFeedbacks,
         } = require('contentlayer2/generated')
 
@@ -84,10 +84,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
             ]
         }
 
-        if (allEducations) {
+        if (allEducation) {
             dynamicRoutes = [
                 ...dynamicRoutes,
-                ...allEducations.map((post: any) => ({
+                ...allEducation.map((post: any) => ({
                     url: `${BASE_URL}${post.url}`,
                     lastModified: new Date(post.date),
                     changeFrequency: 'monthly' as const,
