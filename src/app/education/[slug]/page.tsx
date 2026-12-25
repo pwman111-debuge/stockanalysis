@@ -1,6 +1,7 @@
 export const dynamic = 'force-static';
 export const dynamicParams = false;
 
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { allEducation } from 'contentlayer2/generated';
 import { MdxWrapper } from '@/components/mdx/MdxWrapper';
@@ -26,6 +27,32 @@ const LEVEL_STYLE: Record<string, string> = {
 
 interface EducationPostPageProps {
     params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({ params }: EducationPostPageProps): Promise<Metadata> {
+    const { slug } = await params;
+    const post = allEducation.find((p: any) => p.slug === slug);
+    if (!post) return {};
+
+    const url = `https://genesis-report.com${post.url}`;
+    return {
+        title: post.title,
+        description: post.summary,
+        alternates: { canonical: url },
+        openGraph: {
+            title: post.title,
+            description: post.summary,
+            url,
+            type: 'article',
+            images: ['https://genesis-report.com/og-image.png'],
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title: post.title,
+            description: post.summary,
+            images: ['https://genesis-report.com/og-image.png'],
+        },
+    };
 }
 
 export default async function EducationPostPage({ params }: EducationPostPageProps) {
